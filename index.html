@@ -240,14 +240,39 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
 </aside>
 
 <script>
-// Replace these image paths with your actual image files or hosted URLs
 const PRODUCTS = [
-  { id: "ga2100-black",  name: "Stealth Black",   tag: "BESTSELLER", desc: "All-black octagonal resin case & strap.", price: 50, img: "images/black.webp" },
-  { id: "ga2100-white",  name: "Arctic White",    tag: "CLEAN",      desc: "Crisp white matte finish with black indices.", price: 50, img: "images/white.webp" },
-  { id: "ga2100-green",  name: "Utility Green",   tag: "POPULAR",    desc: "Military olive green case with dark dial.", price: 50, img: "images/green.webp" },
-  { id: "ga2100-grey",   name: "Slate Grey",      tag: "MINIMAL",    desc: "Neutral grey monochrome everyday colorway.", price: 50, img: "images/grey.webp" },
-  { id: "ga2100-blue",   name: "Midnight Blue",   tag: "CLASSIC",    desc: "Deep navy bezel with subtle tonal accents.", price: 50, img: "images/blue.webp" },
-  { id: "ga2100-red",    name: "Crimson Red",     tag: "LIMITED",    desc: "Bold matte red statement piece.", price: 50, img: "images/red.webp" }
+  {
+    id: "ga2100-black",
+    name: "Stealth Black",
+    tag: "BESTSELLER",
+    desc: "All-black octagonal resin case & strap.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/uk/en-gb/timepiece/product/watch/G/GA/GA2/GA-2100-1A1/assets/GA-2100-1A1_Seq01.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga2100-white",
+    name: "Arctic White",
+    tag: "CLEAN",
+    desc: "Crisp white matte finish with black indices.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-7a7/assets/GA-2100-7A7.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga2100-green",
+    name: "Utility Green",
+    tag: "POPULAR",
+    desc: "Green marbled resin case with dark dial.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100fr-3a/assets/GA-2100FR-3A_01.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga2100-grey",
+    name: "Slate Grey",
+    tag: "MINIMAL",
+    desc: "Metallic silver-grey everyday colorway.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100ff-8a/assets/GA-2100FF-8A.png.transform/main-visual-sp/image.png"
+  }
 ];
 
 let cart = [];
