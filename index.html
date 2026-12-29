@@ -63,6 +63,7 @@ height:270px;background:radial-gradient(circle,#39342a,#151515 70%);
 display:flex;align-items:center;justify-content:center;overflow:hidden
 }
 .product-image img{height:100%;width:100%;object-fit:contain;padding:12px}
+.placeholder{font-size:70px;color:var(--gold);font-weight:bold}
 .info{padding:19px}
 .info h3{font-size:15px;margin:0 0 8px}
 .info p{color:#999;font-size:12px;line-height:1.6;min-height:35px}
@@ -97,6 +98,7 @@ transition:right .25s;overflow:auto;border-left:1px solid var(--line)
 .cart-item button{background:none;border:0;color:#e99}
 .total{display:flex;justify-content:space-between;margin:25px 0;font-size:19px}
 .checkout{width:100%;padding:16px;background:var(--gold);border:0;font-weight:bold}
+.checkout:disabled{opacity:.6;cursor:wait}
 .empty{padding:25px 0;color:#999}
 
 @media(max-width:750px){
@@ -190,7 +192,7 @@ footer{flex-direction:column}
 </div>
 <div id="cart-items"></div>
 <div class="total"><span>Subtotal</span><strong id="total">$0.00</strong></div>
-<p class="muted">Checkout will be activated when a secure payment provider is connected.</p>
+<p class="muted">Secure payments are processed by Stripe.</p>
 <button class="checkout" onclick="checkout()">CHECKOUT</button>
 </aside>
 
@@ -336,8 +338,55 @@ document.getElementById("drawer").classList.toggle("open",open);
 document.getElementById("overlay").classList.toggle("show",open);
 }
 
-function checkout(){
-alert("Secure checkout is not connected yet.");
+async function checkout(){
+if(!cart.length){
+alert("Your bag is empty!");
+return;
+}
+
+const button=document.querySelector(".checkout");
+button.disabled=true;
+button.textContent="REDIRECTING...";
+
+try{
+const response=await fetch("/api/create-checkout-session",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+items:cart.map(item=>({
+id:item.id,
+qty:item.qty
+}))
+})
+});
+
+const data=await response.json();
+
+if(!response.ok || !data.url){
+throw new Error(data.error || "Checkout could not be started.");
+}
+
+if(!data.url.startsWith("https://checkout.stripe.com/")){
+throw new Error("Invalid checkout destination.");
+}
+
+window.location.assign(data.url);
+
+}catch(error){
+alert(error.message || "Something went wrong. Please try again.");
+button.disabled=false;
+button.textContent="CHECKOUT";
+}
+}
+
+const params=new URLSearchParams(window.location.search);
+
+if(params.get("success")==="1"){
+alert("Payment completed! Thank you for shopping at The Elite Vault.");
+}
+
+if(params.get("cancelled")==="1"){
+alert("Checkout cancelled. Your bag is still available.");
 }
 
 renderProducts();
