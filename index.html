@@ -474,12 +474,24 @@ async function checkout() {
   btn.disabled = true;
   btn.textContent = "REDIRECTING...";
 
-  // Replace this block with your Stripe Payment Link or backend fetch()
-  setTimeout(() => {
-    alert("Stripe checkout is not connected yet. Add your Stripe Payment Link or backend endpoint in checkout().");
+  try {
+    const res = await fetch("/api/create-checkout-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart })
+    });
+    const data = await res.json();
+
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      throw new Error(data.error || "Could not start checkout.");
+    }
+  } catch (err) {
+    alert("Checkout error: " + err.message);
     btn.disabled = false;
     btn.textContent = "CHECKOUT";
-  }, 400);
+  }
 }
 
 renderProducts();
