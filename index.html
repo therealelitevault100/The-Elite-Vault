@@ -11,7 +11,7 @@
   --bg:#10100f; --surface:#191917; --gold:#d4b477;
   --cream:#f4f0e8; --muted:#a6a197; --line:#343127; --green:#b6c2a0;
 }
-* {box-sizing:border-box}
+*, *::before, *::after {box-sizing:border-box}
 html {scroll-behavior:smooth}
 body {margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif}
 button,input {font:inherit}
@@ -140,6 +140,11 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
 .checkout {width:100%;padding:16px;background:var(--gold);color:#111;border:0;font-weight:bold}
 .checkout:disabled {opacity:.6;cursor:wait}
 .empty {padding:25px 0;color:#999}
+.status-banner {
+  background:#1f2419;border-bottom:1px solid #596949;color:#d6e0c8;
+  text-align:center;padding:12px 6%;font-size:12px;letter-spacing:.5px
+}
+.status-banner.cancelled {background:#261d19;border-bottom-color:#6e4535;color:#edd2c7}
 @media(max-width:800px) {
   nav {display:none}
   .products {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -164,6 +169,8 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
 </style>
 </head>
 <body>
+<div id="status-banner"></div>
+
 <header>
   <a class="logo" href="#home">THE <span>ELITE</span> VAULT.</a>
   <nav>
@@ -351,7 +358,7 @@ let cart = [];
 function showSwatchFallback(imgEl, code, swatch) {
   imgEl.outerHTML = `
     <div class="fallback-swatch" style="--swatch:${swatch}">
-      <span>SAVE TO /IMAGES</span>
+      <span>IMAGE UNAVAILABLE</span>
       <strong>${code}</strong>
     </div>
   `;
@@ -398,7 +405,7 @@ function addToCart(id) {
 
   const existing = cart.find(item => item.id === id);
   if (existing) {
-    existing.qty += 1;
+    existing.qty = Math.min(20, existing.qty + 1);
   } else {
     cart.push({ ...product, qty: 1 });
   }
@@ -410,7 +417,7 @@ function changeQty(id, delta) {
   const item = cart.find(i => i.id === id);
   if (!item) return;
 
-  item.qty += delta;
+  item.qty = Math.min(20, item.qty + delta);
   if (item.qty <= 0) {
     cart = cart.filter(i => i.id !== id);
   }
@@ -474,19 +481,33 @@ async function checkout() {
   btn.disabled = true;
   btn.textContent = "REDIRECTING...";
 
+  const payload = {
+    items: cart.map(item => ({
+      id: item.id,
+      qty: Math.max(1, Math.min(20, parseInt(item.qty, 10) || 1))
+    }))
+  };
+
   try {
     const res = await fetch("/api/create-checkout-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: cart })
+      body: JSON.stringify(payload)
     });
-    const data = await res.json();
 
-    if (data.url) {
-      window.location.href = data.url;
-    } else {
-      throw new Error(data.error || "Could not start checkout.");
+    const text = await res.text();
+    let data = {};
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`HTTP ${res.status}: ${text.trim().slice(0, 140)}`);
     }
+
+    if (!res.ok || !data.url) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+
+    window.location.href = data.url;
   } catch (err) {
     alert("Checkout error: " + err.message);
     btn.disabled = false;
@@ -494,6 +515,19 @@ async function checkout() {
   }
 }
 
+function checkCheckoutStatus() {
+  const params = new URLSearchParams(window.location.search);
+  const banner = document.getElementById("status-banner");
+  if (params.get("success") === "1") {
+    banner.innerHTML = `<div class="status-banner">Payment received — thank you for your order from The Elite Vault.</div>`;
+    cart = [];
+    updateCartUI();
+  } else if (params.get("cancelled") === "1") {
+    banner.innerHTML = `<div class="status-banner cancelled">Checkout was cancelled. Your bag items are still here when you're ready.</div>`;
+  }
+}
+
+checkCheckoutStatus();
 renderProducts();
 updateCartUI();
 </script>
