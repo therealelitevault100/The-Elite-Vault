@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>THE ELITE VAULT | G-SHOCK Collection</title>
+<title>THE ELITE VAULT | GA-2100 Collection</title>
 <style>
 :root {
   --bg:#090909;
@@ -50,10 +50,7 @@ nav {
   font-size:11px;
   letter-spacing:1.5px;
 }
-nav a {
-  color:#c7c3bb;
-  transition:color .2s;
-}
+nav a {color:#c7c3bb;transition:color .2s}
 nav a:hover {color:var(--gold)}
 .cart-btn,.gold-btn {
   background:var(--gold);
@@ -79,21 +76,17 @@ nav a:hover {color:var(--gold)}
     linear-gradient(100deg,#111,#090909);
 }
 .hero::after {
-  content:"G-SHOCK";
+  content:"2100";
   position:absolute;
   right:5%;
   bottom:7%;
   color:#ffffff08;
-  font-size:clamp(90px,18vw,230px);
+  font-size:clamp(120px,22vw,280px);
   font-weight:900;
-  letter-spacing:-10px;
+  letter-spacing:-12px;
   pointer-events:none;
 }
-.hero-content {
-  max-width:620px;
-  position:relative;
-  z-index:1;
-}
+.hero-content {max-width:620px;position:relative;z-index:1}
 .eyebrow {
   color:var(--gold);
   font-size:11px;
@@ -112,18 +105,11 @@ h1 {
   max-width:440px;
   font-size:14px;
 }
-.gold-btn {
-  display:inline-block;
-  margin-top:20px;
-}
+.gold-btn {display:inline-block;margin-top:20px}
 section {padding:82px 8%}
 .section-head {margin-bottom:32px}
 h2 {font-size:32px;margin:12px 0}
-.muted {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
+.muted {color:var(--muted);font-size:13px;line-height:1.8}
 .search {
   width:100%;
   max-width:380px;
@@ -138,24 +124,6 @@ h2 {font-size:32px;margin:12px 0}
 .search:focus {
   border-color:var(--gold);
   box-shadow:0 0 0 3px #c9a96e1a;
-}
-.filters {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.filter {
-  background:none;
-  border:1px solid #38332a;
-  color:#ccc;
-  padding:10px 16px;
-  transition:all .2s;
-}
-.filter.active,.filter:hover {
-  background:var(--gold);
-  color:#111;
-  border-color:var(--gold);
 }
 .products {
   display:grid;
@@ -191,23 +159,10 @@ h2 {font-size:32px;margin:12px 0}
   transition:transform .35s;
 }
 .card:hover .product-image img {transform:scale(1.06)}
-.placeholder {
-  font-size:70px;
-  color:var(--gold);
-  font-weight:bold;
-}
+.placeholder {font-size:70px;color:var(--gold);font-weight:bold}
 .info {padding:20px}
-.info h3 {
-  font-size:15px;
-  margin:0 0 8px;
-  letter-spacing:.3px;
-}
-.info p {
-  color:#999;
-  font-size:12px;
-  line-height:1.6;
-  min-height:35px;
-}
+.info h3 {font-size:15px;margin:0 0 8px;letter-spacing:.3px}
+.info p {color:#999;font-size:12px;line-height:1.6;min-height:35px}
 .row {
   display:flex;
   justify-content:space-between;
@@ -215,11 +170,7 @@ h2 {font-size:32px;margin:12px 0}
   gap:10px;
   margin-top:15px;
 }
-.price {
-  color:var(--gold);
-  font-weight:bold;
-  font-size:16px;
-}
+.price {color:var(--gold);font-weight:bold;font-size:16px}
 .add {
   background:transparent;
   color:var(--gold);
@@ -228,10 +179,7 @@ h2 {font-size:32px;margin:12px 0}
   font-size:11px;
   transition:all .2s;
 }
-.add:hover {
-  background:var(--gold);
-  color:#111;
-}
+.add:hover {background:var(--gold);color:#111}
 .tag {
   font-size:9px;
   letter-spacing:1px;
@@ -296,21 +244,9 @@ footer {
   justify-content:space-between;
   align-items:center;
 }
-.close {
-  background:none;
-  color:white;
-  border:0;
-  font-size:26px;
-}
-.cart-item {
-  padding:17px 0;
-  border-bottom:1px solid #333;
-}
-.cart-item button {
-  background:none;
-  border:0;
-  color:#e99;
-}
+.close {background:none;color:white;border:0;font-size:26px}
+.cart-item {padding:17px 0;border-bottom:1px solid #333}
+.cart-item button {background:none;border:0;color:#e99}
 .total {
   display:flex;
   justify-content:space-between;
@@ -326,14 +262,8 @@ footer {
   transition:background .2s;
 }
 .checkout:hover {background:#e0c58f}
-.checkout:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-.empty {
-  padding:25px 0;
-  color:#999;
-}
+.checkout:disabled {opacity:.6;cursor:wait}
+.empty {padding:25px 0;color:#999}
 .social-links {
   display:flex;
   flex-wrap:wrap;
@@ -375,7 +305,7 @@ footer {
 @media(max-width:450px) {
   .products {grid-template-columns:1fr}
   .hero {padding:75px 7%}
-  .hero::after {font-size:100px;letter-spacing:-5px}
+  .hero::after {font-size:110px;letter-spacing:-5px}
   footer {flex-direction:column}
   .product-image {height:270px}
 }
@@ -394,39 +324,35 @@ footer {
     BAG (<span id="count">0</span>)
   </button>
 </header>
+
 <main>
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">TIMELESS · EXCLUSIVE · ELITE</div>
-    <h1>DISCOVER<br>YOUR NEXT<br>TIMEPIECE.</h1>
+    <h1>THE GA-2100.<br>YOUR COLOR.<br>JUST $50.</h1>
     <p>
-      Explore distinctive G-SHOCK watches selected for collectors
-      and everyday style enthusiasts. Find your next statement
-      piece at The Elite Vault.
+      Shop the iconic octagonal G-SHOCK GA-2100 in a range of color
+      options. Every listed watch is $50.
     </p>
-    <a href="#shop" class="gold-btn">EXPLORE THE COLLECTION →</a>
+    <a href="#shop" class="gold-btn">SHOP GA-2100 WATCHES →</a>
   </div>
 </section>
+
 <section id="shop">
   <div class="section-head">
-    <div class="eyebrow">THE COLLECTION</div>
-    <h2>Explore The Vault.</h2>
-    <p class="muted">Discover the collection.</p>
+    <div class="eyebrow">THE GA-2100 COLLECTION</div>
+    <h2>Pick Your Color.</h2>
+    <p class="muted">Every listed GA-2100 is $50.</p>
   </div>
   <input
     class="search"
     id="search"
-    placeholder="Search watches..."
+    placeholder="Search GA-2100 colors..."
     oninput="renderProducts()"
   >
-  <div class="filters">
-    <button class="filter active" onclick="setCategory('All',this)">ALL</button>
-    <button class="filter" onclick="setCategory('Digital',this)">DIGITAL</button>
-    <button class="filter" onclick="setCategory('Analog',this)">ANALOG</button>
-    <button class="filter" onclick="setCategory('Metal',this)">METAL</button>
-  </div>
   <div class="products" id="products"></div>
 </section>
+
 <section class="about" id="about">
   <div>
     <div class="eyebrow">OUR PHILOSOPHY</div>
@@ -450,6 +376,7 @@ footer {
     </p>
   </div>
 </section>
+
 <section class="contact" id="contact">
   <div class="eyebrow">CUSTOMER SERVICE</div>
   <h2>CONTACT THE VAULT.</h2>
@@ -464,10 +391,12 @@ footer {
   </div>
 </section>
 </main>
+
 <footer>
   <span>© 2026 THE ELITE VAULT</span>
   <span>Independent reseller. Not affiliated with Casio.</span>
 </footer>
+
 <div class="overlay" id="overlay" onclick="toggleCart()"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
@@ -482,87 +411,73 @@ footer {
   <p class="muted">Secure payments are processed by Stripe.</p>
   <button class="checkout" onclick="checkout()">CHECKOUT</button>
 </aside>
+
 <script>
 const watches = [
   {
     id:1,
-    name:"G-SHOCK DW-5600",
-    category:"Digital",
-    price:99,
-    image:"https://gshock.casio.com/content/dam/casio/product-info/locales/tw/zh-tw/timepiece/product/watch/D/DW/DW5/DW-5600E-1VQ/assets/DW-5600E-1VQ_Seq1.png.transform/product-panel/image.png",
-    description:"Iconic square digital design."
+    name:"G-SHOCK GA-2100 Black",
+    color:"Black",
+    price:50,
+    image:"https://www.casio.com/content/dam/casio/product-info/locales/tw/zh-tw/timepiece/product/watch/G/GA/GA2/GA-2100-1A/assets/GA-2100-1A_Seq1.png.transform/main-visual-pc/image.png",
+    description:"Classic black octagonal Carbon Core Guard design."
   },
   {
     id:2,
-    name:"G-SHOCK GA-2100",
-    category:"Analog",
-    price:110,
-    image:"https://www.casio.com/content/casio/locales/in/en/products/_jcr_content/root/responsivegrid/container_559207393/content_panel_list_c/content_panel_202207261408078954/image.casiocoreimg.jpeg/1722255094884/category-page-g-shock-ga-2100-1a1.jpeg",
-    description:"Sleek octagonal carbon design."
-  },
-  {
-    id:3,
-    name:"G-SHOCK GA-100",
-    category:"Analog",
-    price:120,
-    image:"https://www.casio.com/content/dam/casio/product-info/locales/pt/pt/timepiece/product/watch/G/GA/GA1/GA-100-1A1/assets/GA-100-1A1_Seq1.png.transform/main-visual-sp/image.png",
-    description:"Bold oversized sports design."
-  },
-  {
-    id:4,
-    name:"G-SHOCK GM-2100",
-    category:"Metal",
-    price:180,
-    image:"https://www.casio.com/content/dam/casio/product-info/locales/ph/en/timepiece/product/watch/G/GM/gm2/gm-2100-1a/assets/GM-2100-1A.png",
-    description:"Premium metal bezel styling."
-  },
-  {
-    id:5,
-    name:"G-SHOCK DW-6900",
-    category:"Digital",
-    price:95,
-    image:"https://www.casio.com/content/dam/casio/product-info/locales/fr/fr/timepiece/product/watch/D/DW/DW6/dw-6900u-1/assets/DW-6900U-1.png",
-    description:"Classic triple-graph digital design."
-  },
-  {
-    id:6,
-    name:"G-SHOCK Metal Series",
-    category:"Metal",
-    price:199,
-    image:"https://www.casio.com/content/dam/casio/product-info/locales/ph/en/timepiece/product/watch/G/GM/gm2/gm-2100-1a/assets/GM-2100-1A.png",
-    description:"Distinctive metal collection."
-  },
-  {
-    id:7,
-    name:"G-SHOCK GA-2100 RED",
-    category:"Analog",
+    name:"G-SHOCK GA-2100 Red",
+    color:"Red",
     price:50,
     image:"https://www.casio.com/content/dam/casio/product-info/locales/tw/zh-tw/timepiece/product/watch/G/GA/GA2/GA-2100-4A/assets/GA-2100-4A_Seq1.png.transform/main-visual-pc/image.png",
     description:"Bold red octagonal Carbon Core Guard design."
+  },
+  {
+    id:3,
+    name:"G-SHOCK GA-2100 Blue",
+    color:"Blue",
+    price:50,
+    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
+    description:"A standout blue colorway with the GA-2100 profile."
+  },
+  {
+    id:4,
+    name:"G-SHOCK GA-2100 White",
+    color:"White",
+    price:50,
+    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
+    description:"Clean white styling in the iconic GA-2100 shape."
+  },
+  {
+    id:5,
+    name:"G-SHOCK GA-2100 Yellow",
+    color:"Yellow",
+    price:50,
+    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
+    description:"Bright yellow color option with octagonal styling."
+  },
+  {
+    id:6,
+    name:"G-SHOCK GA-2100 Clear",
+    color:"Clear",
+    price:50,
+    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
+    description:"Translucent clear styling with a dark dial."
   }
 ];
+
 let cart = [];
-let category = "All";
+
 function money(n) {
   return "$" + n.toFixed(2);
 }
-function setCategory(c,button) {
-  category = c;
-  document.querySelectorAll(".filter").forEach(x =>
-    x.classList.remove("active")
-  );
-  button.classList.add("active");
-  renderProducts();
-}
+
 function renderProducts() {
   const term = document.getElementById("search").value.toLowerCase();
   const list = watches.filter(w =>
-    (category === "All" || w.category === category) &&
-    (
-      w.name.toLowerCase().includes(term) ||
-      w.description.toLowerCase().includes(term)
-    )
+    w.name.toLowerCase().includes(term) ||
+    w.color.toLowerCase().includes(term) ||
+    w.description.toLowerCase().includes(term)
   );
+
   document.getElementById("products").innerHTML = list.map(w => `
     <article class="card">
       <div class="product-image">
@@ -570,42 +485,46 @@ function renderProducts() {
           src="${w.image}"
           alt="${w.name}"
           loading="lazy"
-          onerror="this.style.display='none';this.parentElement.innerHTML='<div class=placeholder>EV</div>'"
+          onerror="this.style.display='none';this.parentElement.innerHTML='<div class=placeholder>2100</div>'"
         >
       </div>
       <div class="info">
-        <span class="tag">COLLECTION</span>
+        <span class="tag">GA-2100 · ${w.color.toUpperCase()}</span>
         <h3>${w.name}</h3>
         <p>${w.description}</p>
         <div class="row">
           <span class="price">${money(w.price)}</span>
-          <button class="add" onclick="add(${w.id})">
-            ADD TO BAG +
-          </button>
+          <button class="add" onclick="add(${w.id})">ADD TO BAG +</button>
         </div>
       </div>
     </article>
   `).join("") || "<p>No watches found.</p>";
 }
+
 function add(id) {
   const product = watches.find(x => x.id === id);
   if (!product) return;
+
   const existing = cart.find(x => x.id === id);
   if (existing) {
     existing.qty++;
   } else {
     cart.push({...product,qty:1});
   }
+
   renderCart();
   toggleCart(true);
 }
+
 function removeItem(id) {
   cart = cart.filter(x => x.id !== id);
   renderCart();
 }
+
 function renderCart() {
   document.getElementById("count").textContent =
     cart.reduce((sum,x) => sum + x.qty,0);
+
   document.getElementById("cart-items").innerHTML = cart.length
     ? cart.map(x => `
       <div class="cart-item">
@@ -615,9 +534,11 @@ function renderCart() {
       </div>
     `).join("")
     : '<div class="empty">Your bag is empty.</div>';
+
   document.getElementById("total").textContent =
     money(cart.reduce((sum,x) => sum + x.price*x.qty,0));
 }
+
 function toggleCart(force) {
   const drawer = document.getElementById("drawer");
   const overlay = document.getElementById("overlay");
@@ -625,29 +546,29 @@ function toggleCart(force) {
   drawer.classList.toggle("open",open);
   overlay.classList.toggle("show",open);
 }
+
 async function checkout() {
   if (!cart.length) {
     alert("Your bag is empty!");
     return;
   }
+
   const button = document.querySelector(".checkout");
   button.disabled = true;
   button.textContent = "REDIRECTING...";
+
   try {
     const response = await fetch("/api/create-checkout-session", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
-        items: cart.map(item => ({
-          id: item.id,
-          qty: item.qty
-        }))
+        items: cart.map(item => ({id:item.id,qty:item.qty}))
       })
     });
+
     const responseText = await response.text();
     let data = {};
+
     try {
       data = responseText ? JSON.parse(responseText) : {};
     } catch {
@@ -655,17 +576,18 @@ async function checkout() {
         `Invalid server response (${response.status}). Check Vercel logs.`
       );
     }
+
     if (!response.ok || !data.url) {
-      throw new Error(
-        data.error || `Checkout failed (${response.status}).`
-      );
+      throw new Error(data.error || `Checkout failed (${response.status}).`);
     }
+
     if (
       typeof data.url !== "string" ||
       !data.url.startsWith("https://checkout.stripe.com/")
     ) {
       throw new Error("Invalid Stripe checkout URL.");
     }
+
     window.location.assign(data.url);
   } catch (error) {
     console.error("Checkout error:",error);
@@ -674,6 +596,7 @@ async function checkout() {
     button.textContent = "CHECKOUT";
   }
 }
+
 const params = new URLSearchParams(window.location.search);
 if (params.get("success") === "1") {
   alert("Payment completed! Thank you for shopping at The Elite Vault.");
@@ -681,6 +604,7 @@ if (params.get("success") === "1") {
 if (params.get("cancelled") === "1") {
   alert("Checkout cancelled. Your bag is still available.");
 }
+
 renderProducts();
 renderCart();
 </script>
