@@ -3,391 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#10100f">
 <title>THE ELITE VAULT | GA-2100 Collection</title>
 <style>
 :root {
-  --bg:#090909;
-  --panel:#141414;
-  --gold:#c9a96e;
-  --white:#f7f4ed;
-  --muted:#999;
-  --line:#30291e;
+  --bg:#10100f; --surface:#191917; --gold:#d4b477;
+  --cream:#f4f0e8; --muted:#a6a197; --line:#343127; --green:#b6c2a0;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-}
+body {margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif}
 button,input {font:inherit}
 button,a {cursor:pointer}
 a {color:inherit;text-decoration:none}
 header {
-  height:76px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:#090909f5;
-  backdrop-filter:blur(14px);
-  z-index:5;
+  height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#10100fee;
+  backdrop-filter:blur(18px);z-index:5
 }
-.logo {
-  font-size:20px;
-  font-weight:900;
-  letter-spacing:2px;
-  color:var(--gold);
-}
-nav {
-  display:flex;
-  gap:25px;
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-nav a {color:#c7c3bb;transition:color .2s}
+.logo {font-size:18px;font-weight:900;letter-spacing:2.5px;color:var(--cream)}
+.logo span {color:var(--gold)}
+nav {display:flex;gap:30px;font-size:10px;letter-spacing:1.7px}
+nav a {color:#bcb8af;transition:color .2s}
 nav a:hover {color:var(--gold)}
-.cart-btn,.gold-btn {
-  background:var(--gold);
-  color:#111;
-  border:0;
-  padding:13px 19px;
-  font-weight:bold;
-  transition:background .2s,transform .2s;
+.cart-btn {
+  border:1px solid var(--gold);background:transparent;color:var(--gold);
+  padding:12px 17px;font-size:11px;letter-spacing:1px;transition:background .2s,color .2s
 }
-.cart-btn:hover,.gold-btn:hover {
-  background:#e0c58f;
-  transform:translateY(-2px);
-}
+.cart-btn:hover {background:var(--gold);color:#111}
 .hero {
-  min-height:610px;
-  padding:100px 9%;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 78% 48%,#44351e 0%,transparent 48%),
-    linear-gradient(100deg,#111,#090909);
+  min-height:660px;padding:100px 9%;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,#10100f 0%,#10100fe8 46%,#10100f55 100%),
+  radial-gradient(ellipse at 78% 48%,#78613a 0%,#29251c 28%,#10100f 68%)
+}
+.hero::before {
+  content:"";position:absolute;width:480px;height:480px;right:10%;top:50%;
+  transform:translateY(-50%);border:1px solid #d4b47722;border-radius:50%;
+  box-shadow:0 0 0 45px #d4b47708,0 0 0 90px #d4b47705
 }
 .hero::after {
-  content:"2100";
-  position:absolute;
-  right:5%;
-  bottom:7%;
-  color:#ffffff08;
-  font-size:clamp(120px,22vw,280px);
-  font-weight:900;
-  letter-spacing:-12px;
-  pointer-events:none;
+  content:"GA-2100";position:absolute;right:4%;bottom:8%;color:#ffffff08;
+  font-size:clamp(70px,13vw,170px);font-weight:900;letter-spacing:-8px;pointer-events:none
 }
-.hero-content {max-width:620px;position:relative;z-index:1}
-.eyebrow {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-  font-weight:bold;
+.hero-content {max-width:650px;position:relative;z-index:1}
+.eyebrow {color:var(--gold);font-size:10px;letter-spacing:4px;font-weight:bold}
+h1 {font-size:clamp(50px,8vw,92px);line-height:.92;letter-spacing:-4px;margin:24px 0;font-weight:800}
+.hero p {color:#c0bbb1;line-height:1.9;max-width:450px;font-size:14px}
+.hero-actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.gold-btn {
+  display:inline-block;background:var(--gold);color:#15130f;padding:15px 20px;
+  font-size:11px;font-weight:bold;letter-spacing:1px;transition:transform .2s,background .2s
 }
-h1 {
-  font-size:clamp(48px,8vw,88px);
-  line-height:.94;
-  letter-spacing:-3px;
-  margin:22px 0;
-}
-.hero p {
-  color:#aaa;
-  line-height:1.9;
-  max-width:440px;
-  font-size:14px;
-}
-.gold-btn {display:inline-block;margin-top:20px}
-section {padding:82px 8%}
-.section-head {margin-bottom:32px}
-h2 {font-size:32px;margin:12px 0}
+.gold-btn:hover {transform:translateY(-2px);background:#e4c98f}
+.hero-note {color:#aaa;font-size:11px;letter-spacing:1px}
+.hero-note strong {color:var(--cream);font-size:16px}
+section {padding:90px 8%}
+.shop-section {background:#121211}
+.section-top {display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+.section-head h2 {font-size:38px;letter-spacing:-1.5px;margin:12px 0 8px}
 .muted {color:var(--muted);font-size:13px;line-height:1.8}
+.price-note {color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
 .search {
-  width:100%;
-  max-width:380px;
-  background:#141414;
-  border:1px solid #39332a;
-  color:white;
-  padding:14px 16px;
-  margin-bottom:20px;
-  outline:none;
-  transition:border-color .2s,box-shadow .2s;
+  width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);
+  color:var(--cream);padding:14px 16px;margin-bottom:24px;outline:none
 }
-.search:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px #c9a96e1a;
-}
-.products {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.card {
-  background:linear-gradient(145deg,#171717,#101010);
-  border:1px solid #29251e;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-  overflow:hidden;
-}
-.card:hover {
-  transform:translateY(-6px);
-  border-color:#65502e;
-  box-shadow:0 16px 38px #0008;
-}
+.search:focus {border-color:var(--gold)}
+.products {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card {background:var(--surface);border:1px solid #ffffff0d;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.card:hover {transform:translateY(-5px);border-color:#d4b47766;box-shadow:0 18px 45px #0005}
 .product-image {
-  height:290px;
-  background:
-    radial-gradient(circle at 50% 46%,#39342a 0%,#211e19 40%,#151515 73%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  border-bottom:1px solid #29251e;
+  height:300px;background:radial-gradient(ellipse at 50% 45%,#4a463b 0%,#2a2924 33%,#1a1a18 72%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative
 }
-.product-image img {
-  height:100%;
-  width:100%;
-  object-fit:contain;
-  padding:18px;
-  transition:transform .35s;
+.product-image::after {
+  content:"THE ELITE VAULT";position:absolute;bottom:13px;left:15px;
+  color:#ffffff55;font-size:8px;letter-spacing:2px
 }
+.product-image img {height:100%;width:100%;object-fit:contain;padding:20px;transition:transform .35s}
 .card:hover .product-image img {transform:scale(1.06)}
-.placeholder {font-size:70px;color:var(--gold);font-weight:bold}
+.placeholder {color:var(--gold);font-size:40px;font-weight:900;letter-spacing:-2px}
 .info {padding:20px}
-.info h3 {font-size:15px;margin:0 0 8px;letter-spacing:.3px}
-.info p {color:#999;font-size:12px;line-height:1.6;min-height:35px}
-.row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-top:15px;
+.tag {color:var(--green);font-size:9px;letter-spacing:1.5px;display:inline-block;margin-bottom:12px}
+.info h3 {font-size:15px;margin:0 0 8px}
+.info p {color:var(--muted);font-size:12px;line-height:1.6;min-height:35px}
+.row {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;padding-top:15px;border-top:1px solid #ffffff12}
+.price {color:var(--gold);font-size:19px;font-weight:bold}
+.add {background:var(--gold);color:#15130f;border:0;padding:11px 13px;font-size:10px;font-weight:bold;letter-spacing:.6px;transition:background .2s}
+.add:hover {background:#e4c98f}
+.about-section {display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;background:#171715}
+.about-section h2 {font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-1.5px}
+.about-panel {padding:38px;background:linear-gradient(145deg,#22221e,#171715);border:1px solid #d4b47744}
+.about-panel h2 {font-size:34px}
+.standard-list {list-style:none;padding:8px 0 0;margin:0}
+.standard-list li {color:#c4c0b7;font-size:12px;padding:12px 0;border-top:1px solid #ffffff12}
+.standard-list li::before {content:"—";color:var(--gold);margin-right:10px}
+.contact-section {text-align:center}
+.contact-section h2 {font-size:38px;letter-spacing:-1px}
+.contact-email {display:inline-block;margin-top:5px;color:var(--gold);border-bottom:1px solid #d4b47766;padding-bottom:5px}
+.social-label {color:#aaa;font-size:10px;letter-spacing:2.5px;margin-top:30px}
+.social-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+.social-links a {
+  display:inline-flex;align-items:center;justify-content:center;padding:12px 15px;
+  border:1px solid var(--line);color:#cfc9bd;font-size:10px;font-weight:bold;
+  letter-spacing:1px;transition:all .2s
 }
-.price {color:var(--gold);font-weight:bold;font-size:16px}
-.add {
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  padding:10px 13px;
-  font-size:11px;
-  transition:all .2s;
-}
-.add:hover {background:var(--gold);color:#111}
-.tag {
-  font-size:9px;
-  letter-spacing:1px;
-  color:var(--gold);
-  border:1px solid #65502e;
-  padding:6px 9px;
-  display:inline-block;
-  margin-bottom:12px;
-}
-.about {
-  background:
-    radial-gradient(ellipse at 15% 50%,#231c12,transparent 45%),
-    #121212;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
-  align-items:center;
-}
-.about h2 {font-size:38px}
-.about-panel {
-  border:1px solid #4a3b24;
-  padding:38px;
-  background:linear-gradient(145deg,#171613,#111);
-  box-shadow:0 18px 50px #0004;
-}
-.contact {text-align:center}
-.contact a {color:var(--gold)}
-footer {
-  border-top:1px solid var(--line);
-  padding:30px 8%;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  color:#888;
-  font-size:11px;
-}
+.social-links a:hover {border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-content:space-between;gap:20px;color:#827f77;font-size:10px;letter-spacing:.4px}
 .drawer {
-  position:fixed;
-  right:-430px;
-  top:0;
-  width:min(420px,100%);
-  height:100%;
-  background:#141414;
-  z-index:10;
-  padding:25px;
-  transition:right .25s;
-  overflow:auto;
-  border-left:1px solid var(--line);
-  box-shadow:-20px 0 60px #0007;
+  position:fixed;right:-430px;top:0;width:min(420px,100%);height:100%;background:#191917;
+  z-index:10;padding:25px;transition:right .25s;overflow:auto;border-left:1px solid var(--line);
+  box-shadow:-20px 0 60px #0007
 }
 .drawer.open {right:0}
-.overlay {
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:8;
-  display:none;
-}
+.overlay {position:fixed;inset:0;background:#000b;z-index:8;display:none}
 .overlay.show {display:block}
-.drawer-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.close {background:none;color:white;border:0;font-size:26px}
-.cart-item {padding:17px 0;border-bottom:1px solid #333}
-.cart-item button {background:none;border:0;color:#e99}
-.total {
-  display:flex;
-  justify-content:space-between;
-  margin:25px 0;
-  font-size:19px;
-}
-.checkout {
-  width:100%;
-  padding:16px;
-  background:var(--gold);
-  border:0;
-  font-weight:bold;
-  transition:background .2s;
-}
-.checkout:hover {background:#e0c58f}
+.drawer-head {display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2 {font-size:24px}
+.close {background:none;color:white;border:0;font-size:27px}
+.cart-item {padding:17px 0;border-bottom:1px solid #ffffff19}
+.cart-item button {background:none;border:0;color:#e99;padding:0}
+.total {display:flex;justify-content:space-between;margin:25px 0;font-size:19px}
+.checkout {width:100%;padding:16px;background:var(--gold);color:#111;border:0;font-weight:bold}
 .checkout:disabled {opacity:.6;cursor:wait}
 .empty {padding:25px 0;color:#999}
-.social-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:18px;
-  justify-content:center;
-}
-.social-links a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:11px 15px;
-  border:1px solid #65502e;
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  transition:background .2s,color .2s,transform .2s;
-}
-.social-links a:hover {
-  background:var(--gold);
-  color:#111;
-  transform:translateY(-2px);
-}
-.social-label {
-  color:#aaa;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:22px;
-}
-@media(max-width:750px) {
+@media(max-width:800px) {
   nav {display:none}
-  .products {grid-template-columns:repeat(2,1fr)}
-  .about {grid-template-columns:1fr}
-  section {padding:60px 6%}
-  .hero {min-height:540px}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-section {grid-template-columns:1fr}
+  section {padding:65px 6%}
+  .hero {min-height:560px;padding:80px 7%}
+  .hero::before {right:-160px;opacity:.7}
 }
-@media(max-width:450px) {
+@media(max-width:500px) {
+  header {height:68px;padding:0 5%}
+  .logo {font-size:15px;letter-spacing:1.5px}
+  .cart-btn {padding:10px 12px;font-size:10px}
   .products {grid-template-columns:1fr}
-  .hero {padding:75px 7%}
-  .hero::after {font-size:110px;letter-spacing:-5px}
+  .section-top {align-items:start;flex-direction:column}
+  .hero {min-height:540px}
+  .hero::after {font-size:70px;letter-spacing:-4px}
+  .hero h1 {letter-spacing:-2px}
+  .product-image {height:280px}
+  .about-panel {padding:27px}
   footer {flex-direction:column}
-  .product-image {height:270px}
 }
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#home">THE ELITE VAULT.</a>
+  <a class="logo" href="#home">THE <span>ELITE</span> VAULT.</a>
   <nav>
     <a href="#home">HOME</a>
     <a href="#shop">COLLECTION</a>
     <a href="#about">ABOUT</a>
     <a href="#contact">CONTACT</a>
   </nav>
-  <button class="cart-btn" onclick="toggleCart()">
-    BAG (<span id="count">0</span>)
-  </button>
+  <button class="cart-btn" onclick="toggleCart()">BAG (<span id="count">0</span>)</button>
 </header>
 
 <main>
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow">TIMELESS · EXCLUSIVE · ELITE</div>
-    <h1>THE GA-2100.<br>YOUR COLOR.<br>JUST $50.</h1>
-    <p>
-      Shop the iconic octagonal G-SHOCK GA-2100 in a range of color
-      options. Every listed watch is $50.
-    </p>
-    <a href="#shop" class="gold-btn">SHOP GA-2100 WATCHES →</a>
+    <div class="eyebrow">THE ICONIC 2100 SERIES</div>
+    <h1>YOUR STYLE.<br>YOUR COLOR.<br>$50.</h1>
+    <p>Shop the octagonal G-SHOCK GA-2100 in a range of color options. Find your everyday statement piece at The Elite Vault.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="gold-btn">SHOP THE COLLECTION →</a>
+      <span class="hero-note">EVERY LISTED WATCH<br><strong>$50</strong></span>
+    </div>
   </div>
 </section>
 
-<section id="shop">
-  <div class="section-head">
-    <div class="eyebrow">THE GA-2100 COLLECTION</div>
-    <h2>Pick Your Color.</h2>
-    <p class="muted">Every listed GA-2100 is $50.</p>
+<section class="shop-section" id="shop">
+  <div class="section-top">
+    <div class="section-head">
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>GA-2100 Colorways</h2>
+      <p class="muted">Choose your color. Every listing is $50.</p>
+    </div>
+    <div class="price-note">ONE PRICE · $50 EACH</div>
   </div>
-  <input
-    class="search"
-    id="search"
-    placeholder="Search GA-2100 colors..."
-    oninput="renderProducts()"
-  >
+  <input class="search" id="search" placeholder="Search colors..." oninput="renderProducts()">
   <div class="products" id="products"></div>
 </section>
 
-<section class="about" id="about">
+<section class="about-section" id="about">
   <div>
     <div class="eyebrow">OUR PHILOSOPHY</div>
-    <h2>MORE THAN JUST TIME.</h2>
-    <p class="muted">
-      The Elite Vault is an independent watch resale store built
-      around distinctive design, personal style, and a passion
-      for timepieces.
-    </p>
-    <p class="muted">
-      Every listing should include accurate model information,
-      condition details, and authentic product photography.
-    </p>
+    <h2>THE EVERYDAY ICON,<br>MADE YOURS.</h2>
+    <p class="muted">The Elite Vault is an independent watch resale store built around distinctive design, personal style, and a passion for timepieces.</p>
+    <p class="muted">We aim to provide accurate model information, clear condition details, and authentic product photography for every listing.</p>
   </div>
   <div class="about-panel">
     <div class="eyebrow">THE ELITE STANDARD</div>
-    <h2>AUTHENTICITY<br>MATTERS.</h2>
-    <p class="muted">
-      We believe in transparency, quality, and customer confidence.
-      Product authenticity and condition are verified before sale.
-    </p>
+    <h2>BUY WITH<br>CONFIDENCE.</h2>
+    <p class="muted">Product authenticity and condition should be verified before each watch is listed for sale.</p>
+    <ul class="standard-list">
+      <li>GA-2100 collection listings</li>
+      <li>$50 listed price per watch</li>
+      <li>Secure payment through Stripe checkout</li>
+    </ul>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact-section" id="contact">
   <div class="eyebrow">CUSTOMER SERVICE</div>
   <h2>CONTACT THE VAULT.</h2>
   <p class="muted">Questions about a watch or an order?</p>
-  <a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a>
+  <a class="contact-email" href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a>
   <div class="social-label">FOLLOW THE VAULT</div>
   <div class="social-links" aria-label="Social media accounts">
-    <a href="https://www.instagram.com/ronlovepape/" target="_blank" rel="noopener noreferrer" aria-label="Instagram ronlovepape">INSTAGRAM · @RONLOVEPAPE</a>
-    <a href="https://www.instagram.com/yothat_.mike/" target="_blank" rel="noopener noreferrer" aria-label="Instagram yothat_.mike">INSTAGRAM · @YOTHAT_.MIKE</a>
-    <a href="https://www.tiktok.com/@balenciwrldx" target="_blank" rel="noopener noreferrer" aria-label="TikTok balenciwrldx">TIKTOK · @BALENCIWRLDX</a>
-    <a href="https://www.tiktok.com/@ronnlovepapee" target="_blank" rel="noopener noreferrer" aria-label="TikTok ronnlovepapee">TIKTOK · @RONNLOVEPAPEE</a>
+    <a href="https://www.instagram.com/ronlovepape/" target="_blank" rel="noopener noreferrer">INSTAGRAM · @RONLOVEPAPE</a>
+    <a href="https://www.instagram.com/yothat_.mike/" target="_blank" rel="noopener noreferrer">INSTAGRAM · @YOTHAT_.MIKE</a>
+    <a href="https://www.tiktok.com/@balenciwrldx" target="_blank" rel="noopener noreferrer">TIKTOK · @BALENCIWRLDX</a>
+    <a href="https://www.tiktok.com/@ronnlovepapee" target="_blank" rel="noopener noreferrer">TIKTOK · @RONNLOVEPAPEE</a>
   </div>
 </section>
 </main>
@@ -401,13 +230,10 @@ footer {
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
     <h2>Your Bag</h2>
-    <button class="close" onclick="toggleCart()">×</button>
+    <button class="close" onclick="toggleCart()" aria-label="Close bag">×</button>
   </div>
   <div id="cart-items"></div>
-  <div class="total">
-    <span>Subtotal</span>
-    <strong id="total">$0.00</strong>
-  </div>
+  <div class="total"><span>Subtotal</span><strong id="total">$0.00</strong></div>
   <p class="muted">Secure payments are processed by Stripe.</p>
   <button class="checkout" onclick="checkout()">CHECKOUT</button>
 </aside>
@@ -435,32 +261,32 @@ const watches = [
     name:"G-SHOCK GA-2100 Blue",
     color:"Blue",
     price:50,
-    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
-    description:"A standout blue colorway with the GA-2100 profile."
+    image:"https://www.casio.com/us/watches/gshock/product.GA-2100-2A2/",
+    description:"Blue GA-2100 colorway."
   },
   {
     id:4,
     name:"G-SHOCK GA-2100 White",
     color:"White",
     price:50,
-    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
-    description:"Clean white styling in the iconic GA-2100 shape."
+    image:"https://www.casio.com/in/watches/gshock/product.GA-2100-7A7/",
+    description:"White GA-2100 colorway."
   },
   {
     id:5,
     name:"G-SHOCK GA-2100 Yellow",
     color:"Yellow",
     price:50,
-    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
-    description:"Bright yellow color option with octagonal styling."
+    image:"https://g-shock.co.uk/media/catalog/product/g/a/ga-2100-9a9.jpg",
+    description:"Yellow GA-2100 colorway."
   },
   {
     id:6,
     name:"G-SHOCK GA-2100 Clear",
     color:"Clear",
     price:50,
-    image:"https://gshock.casio.com/content/dam/casio/global/watch/g_shock/catalog/ENG_GA-2100_catalog.pdf",
-    description:"Translucent clear styling with a dark dial."
+    image:"https://www.casio.com/intl/watches/gshock/product.GA-2100SKE-7A/",
+    description:"Clear GA-2100SKE-7A transparent colorway."
   }
 ];
 
@@ -485,7 +311,7 @@ function renderProducts() {
           src="${w.image}"
           alt="${w.name}"
           loading="lazy"
-          onerror="this.style.display='none';this.parentElement.innerHTML='<div class=placeholder>2100</div>'"
+          onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=placeholder>2100</div>')"
         >
       </div>
       <div class="info">
@@ -498,20 +324,15 @@ function renderProducts() {
         </div>
       </div>
     </article>
-  `).join("") || "<p>No watches found.</p>";
+  `).join("") || "<p class='muted'>No watches found.</p>";
 }
 
 function add(id) {
   const product = watches.find(x => x.id === id);
   if (!product) return;
-
   const existing = cart.find(x => x.id === id);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({...product,qty:1});
-  }
-
+  if (existing) existing.qty++;
+  else cart.push({...product,qty:1});
   renderCart();
   toggleCart(true);
 }
@@ -572,19 +393,14 @@ async function checkout() {
     try {
       data = responseText ? JSON.parse(responseText) : {};
     } catch {
-      throw new Error(
-        `Invalid server response (${response.status}). Check Vercel logs.`
-      );
+      throw new Error(`Invalid server response (${response.status}). Check Worker logs.`);
     }
 
     if (!response.ok || !data.url) {
       throw new Error(data.error || `Checkout failed (${response.status}).`);
     }
 
-    if (
-      typeof data.url !== "string" ||
-      !data.url.startsWith("https://checkout.stripe.com/")
-    ) {
+    if (typeof data.url !== "string" || !data.url.startsWith("https://checkout.stripe.com/")) {
       throw new Error("Invalid Stripe checkout URL.");
     }
 
