@@ -82,7 +82,13 @@ section {padding:90px 8%}
 }
 .product-image img {height:100%;width:100%;object-fit:contain;padding:20px;transition:transform .35s}
 .card:hover .product-image img {transform:scale(1.06)}
-.placeholder {color:var(--gold);font-size:40px;font-weight:900;letter-spacing:-2px}
+.fallback-swatch {
+  width:170px;height:170px;border-radius:26px;border:3px solid var(--swatch,#d4b477);
+  background:#141412;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;box-shadow:inset 0 0 0 6px color-mix(in srgb, var(--swatch,#d4b477) 25%, transparent)
+}
+.fallback-swatch strong {color:var(--cream);font-size:14px;letter-spacing:1px}
+.fallback-swatch span {color:var(--gold);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
 .info {padding:20px}
 .tag {color:var(--green);font-size:9px;letter-spacing:1.5px;display:inline-block;margin-bottom:12px}
 .info h3 {font-size:15px;margin:0 0 8px}
@@ -180,11 +186,11 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
     <div class="section-head">
       <div class="eyebrow">THE COLLECTION</div>
       <h2>GA-2100 Colorways</h2>
-      <p class="muted">Choose your color. Every listing is $50.</p>
+      <p class="muted">Choose your color or model code. Every listing is $50.</p>
     </div>
     <div class="price-note">ONE PRICE · $50 EACH</div>
   </div>
-  <input class="search" id="search" placeholder="Search colors..." oninput="renderProducts()">
+  <input class="search" id="search" placeholder="Search colors or model codes (e.g. red, yellow, 1A1)..." oninput="renderProducts()">
   <div class="products" id="products"></div>
 </section>
 
@@ -242,40 +248,137 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
 <script>
 const PRODUCTS = [
   {
-    id: "ga2100-black",
+    id: "ga-2100-1a1",
+    code: "GA-2100-1A1",
     name: "Stealth Black",
     tag: "BESTSELLER",
-    desc: "All-black octagonal resin case & strap.",
+    swatch: "#3a3a37",
+    desc: "All-black monochrome octagonal resin case & strap.",
     price: 50,
     img: "https://www.casio.com/content/dam/casio/product-info/locales/uk/en-gb/timepiece/product/watch/G/GA/GA2/GA-2100-1A1/assets/GA-2100-1A1_Seq01.png.transform/main-visual-sp/image.png"
   },
   {
-    id: "ga2100-white",
+    id: "ga-2100-1a",
+    code: "GA-2100-1A",
+    name: "Classic Black & White",
+    tag: "ICONIC",
+    swatch: "#d8d5cc",
+    desc: "Matte black case with high-contrast white hour markers.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/uk/en-gb/timepiece/product/watch/G/GA/GA2/GA-2100-1A/assets/GA-2100-1A_Seq01.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100-7a7",
+    code: "GA-2100-7A7",
     name: "Arctic White",
     tag: "CLEAN",
-    desc: "Crisp white matte finish with black indices.",
+    swatch: "#f4f0e8",
+    desc: "Crisp white matte finish with black dial accents.",
     price: 50,
     img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-7a7/assets/GA-2100-7A7.png.transform/main-visual-sp/image.png"
   },
   {
-    id: "ga2100-green",
-    name: "Utility Green",
-    tag: "POPULAR",
-    desc: "Green marbled resin case with dark dial.",
+    id: "ga-2100-4a",
+    code: "GA-2100-4A",
+    name: "Crimson Red",
+    tag: "BOLD",
+    swatch: "#c93b3b",
+    desc: "Monochromatic red layered across bezel, dial, and strap.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/G/GA/GA2/GA-2100-4A/assets/GA-2100-4A_Seq1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2110su-9a",
+    code: "GA-2110SU-9A",
+    name: "Solar Yellow",
+    tag: "STREET UTILITY",
+    swatch: "#e5be3a",
+    desc: "Vibrant utilitarian yellow band with black double-molded bezel.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/G/GA/GA2/GA-2110SU-9A/assets/GA-2110SU-9A_Seq1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100fr-3a",
+    code: "GA-2100FR-3A",
+    name: "Mystic Forest Green",
+    tag: "MARBLED",
+    swatch: "#3a7d5c",
+    desc: "Mixed-color green resin bezel & band with dark dial.",
     price: 50,
     img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100fr-3a/assets/GA-2100FR-3A_01.png.transform/main-visual-sp/image.png"
   },
   {
-    id: "ga2100-grey",
-    name: "Slate Grey",
-    tag: "MINIMAL",
-    desc: "Metallic silver-grey everyday colorway.",
+    id: "ga-2110su-3a",
+    code: "GA-2110SU-3A",
+    name: "Military Olive Green",
+    tag: "UTILITARIAN",
+    swatch: "#6b7349",
+    desc: "Matte olive green case & strap paired with black bezel.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/G/GA/GA2/GA-2110SU-3A/assets/GA-2110SU-3A_Seq1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100ff-8a",
+    code: "GA-2100FF-8A",
+    name: "Metallic Silver-Grey",
+    tag: "FUTURISTIC",
+    swatch: "#9aa0a6",
+    desc: "Metallic silver-grey finish with sleek monochrome dial.",
     price: 50,
     img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100ff-8a/assets/GA-2100FF-8A.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100-1a2",
+    code: "GA-2100-1A2",
+    name: "Black & Neon Blue",
+    tag: "NEON ACCENT",
+    swatch: "#2f80ed",
+    desc: "Stealth black resin case with electric blue hour markers.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-1a2/assets/GA-2100-1A2.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2110et-2a",
+    code: "GA-2110ET-2A",
+    name: "Earth Tone Navy Blue",
+    tag: "MATTE NAVY",
+    swatch: "#2c4563",
+    desc: "Deep matte navy blue bezel, dial, and resin strap.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/G/GA/GA2/GA-2110ET-2A/assets/GA-2110ET-2A_Seq1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100ske-7a",
+    code: "GA-2100SKE-7A",
+    name: "Clear Transparent Skeleton",
+    tag: "SKELETON",
+    swatch: "#b8c4cc",
+    desc: "Semi-transparent clear resin bezel and strap with black dial.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/G/GA/GA2/GA-2100SKE-7A/assets/GA-2100SKE-7A_Seq1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    id: "ga-2100gb-1a",
+    code: "GA-2100GB-1A",
+    name: "Black & Gold",
+    tag: "LUXE",
+    swatch: "#d4b477",
+    desc: "Glossy black case with metallic gold vapor-deposited dial.",
+    price: 50,
+    img: "https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100gb-1a/assets/GA-2100GB-1A.png.transform/main-visual-sp/image.png"
   }
 ];
 
 let cart = [];
+
+function showSwatchFallback(imgEl, code, swatch) {
+  imgEl.outerHTML = `
+    <div class="fallback-swatch" style="--swatch:${swatch}">
+      <span>SAVE TO /IMAGES</span>
+      <strong>${code}</strong>
+    </div>
+  `;
+}
 
 function renderProducts() {
   const query = document.getElementById("search").value.trim().toLowerCase();
@@ -283,6 +386,7 @@ function renderProducts() {
 
   const filtered = PRODUCTS.filter(p =>
     p.name.toLowerCase().includes(query) ||
+    p.code.toLowerCase().includes(query) ||
     p.desc.toLowerCase().includes(query) ||
     p.tag.toLowerCase().includes(query)
   );
@@ -295,12 +399,12 @@ function renderProducts() {
   container.innerHTML = filtered.map(p => `
     <div class="card">
       <div class="product-image">
-        <img src="${p.img}" alt="GA-2100 ${p.name}"
-             onerror="this.outerHTML='<div class=\\'placeholder\\'>GA-2100</div>'">
+        <img src="${p.img}" alt="${p.code} ${p.name}"
+             onerror="showSwatchFallback(this, '${p.code}', '${p.swatch}')">
       </div>
       <div class="info">
         <span class="tag">${p.tag}</span>
-        <h3>GA-2100 · ${p.name}</h3>
+        <h3>${p.code} · ${p.name}</h3>
         <p>${p.desc}</p>
         <div class="row">
           <span class="price">$${p.price}</span>
@@ -349,7 +453,7 @@ function updateCartUI() {
   itemsEl.innerHTML = cart.map(item => `
     <div class="cart-item">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>GA-2100 · ${item.name}</strong>
+        <strong>${item.code} · ${item.name}</strong>
         <span>$${(item.price * item.qty).toFixed(2)}</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#aaa;">
