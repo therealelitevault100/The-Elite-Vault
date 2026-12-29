@@ -5,35 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>THE ELITE VAULT | Luxury Timepieces</title>
+
 <style>
-:root{--bg:#090909;--panel:#141414;--gold:#c9a96e;--white:#f7f4ed;--muted:#999;--line:#30291e}
+:root {
+--bg:#090909;
+--panel:#141414;
+--gold:#c9a96e;
+--white:#f7f4ed;
+--muted:#999;
+--line:#30291e;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 button,input{font:inherit}
 button,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909f5;z-index:5}
+
+header{
+height:76px;padding:0 7%;
+display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid var(--line);
+position:sticky;top:0;background:#090909f5;z-index:5
+}
 .logo{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold)}
 nav{display:flex;gap:25px;font-size:11px;letter-spacing:1.5px}
 nav a:hover{color:var(--gold)}
 .cart-btn,.gold-btn{background:var(--gold);color:#111;border:0;padding:13px 19px;font-weight:bold}
-.hero{min-height:570px;padding:100px 9%;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 48%,#44351e,transparent 48%),linear-gradient(100deg,#111,#090909)}
+
+.hero{
+min-height:570px;padding:100px 9%;
+display:flex;align-items:center;
+background:radial-gradient(ellipse at 78% 48%,#44351e,transparent 48%),linear-gradient(100deg,#111,#090909)
+}
 .hero-content{max-width:620px}
 .eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:bold}
 h1{font-size:clamp(48px,8vw,88px);line-height:.94;letter-spacing:-3px;margin:22px 0}
 .hero p{color:#aaa;line-height:1.9;max-width:440px;font-size:14px}
 .gold-btn{display:inline-block;margin-top:20px}
+
 section{padding:75px 8%}
 .section-head{margin-bottom:32px}
 h2{font-size:32px;margin:12px 0}
 .muted{color:var(--muted);font-size:13px;line-height:1.8}
-.search{width:100%;max-width:380px;background:#141414;border:1px solid #39332a;color:white;padding:13px;margin-bottom:20px}
+
+.search{
+width:100%;max-width:380px;background:#141414;
+border:1px solid #39332a;color:white;padding:13px;margin-bottom:20px
+}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
 .filter{background:none;border:1px solid #38332a;color:#ccc;padding:10px 16px}
 .filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--panel);border:1px solid #29251e}
-.product-image{height:250px;background:radial-gradient(circle,#39342a,#151515 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image{
+height:250px;background:radial-gradient(circle,#39342a,#151515 70%);
+display:flex;align-items:center;justify-content:center;overflow:hidden
+}
 .product-image img{height:100%;width:100%;object-fit:contain;padding:15px}
 .product-image .placeholder{font-size:70px;color:var(--gold);font-weight:bold}
 .info{padding:19px}
@@ -44,13 +72,23 @@ h2{font-size:32px;margin:12px 0}
 .add{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 13px;font-size:11px}
 .add:hover{background:var(--gold);color:#111}
 .tag{font-size:9px;letter-spacing:1px;color:var(--gold);border:1px solid #65502e;padding:6px 9px;display:inline-block;margin-bottom:10px}
+
 .about{background:#121212;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
 .about h2{font-size:38px}
 .about-panel{border:1px solid #4a3b24;padding:35px}
 .contact{text-align:center}
 .contact a{color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-content:space-between;gap:20px;color:#888;font-size:11px}
-.drawer{position:fixed;right:-430px;top:0;width:min(420px,100%);height:100%;background:#141414;z-index:10;padding:25px;transition:right .25s;overflow:auto;border-left:1px solid var(--line)}
+
+footer{
+border-top:1px solid var(--line);padding:30px 8%;
+display:flex;justify-content:space-between;gap:20px;color:#888;font-size:11px
+}
+
+.drawer{
+position:fixed;right:-430px;top:0;width:min(420px,100%);
+height:100%;background:#141414;z-index:10;padding:25px;
+transition:right .25s;overflow:auto;border-left:1px solid var(--line)
+}
 .drawer.open{right:0}
 .overlay{position:fixed;inset:0;background:#000b;z-index:8;display:none}
 .overlay.show{display:block}
@@ -61,10 +99,21 @@ footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-con
 .total{display:flex;justify-content:space-between;margin:25px 0;font-size:19px}
 .checkout{width:100%;padding:16px;background:var(--gold);border:0;font-weight:bold}
 .empty{padding:25px 0;color:#999}
-@media(max-width:750px){nav{display:none}.products{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}section{padding:55px 6%}}
-@media(max-width:450px){.products{grid-template-columns:1fr}.hero{padding:75px 7%}footer{flex-direction:column}}
+
+@media(max-width:750px){
+nav{display:none}
+.products{grid-template-columns:repeat(2,1fr)}
+.about{grid-template-columns:1fr}
+section{padding:55px 6%}
+}
+@media(max-width:450px){
+.products{grid-template-columns:1fr}
+.hero{padding:75px 7%}
+footer{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
 <header>
 <a class="logo" href="#home">THE ELITE VAULT.</a>
@@ -93,13 +142,16 @@ footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-con
 <h2>Explore The Vault.</h2>
 <p class="muted">Discover the collection.</p>
 </div>
+
 <input class="search" id="search" placeholder="Search watches..." oninput="renderProducts()">
+
 <div class="filters">
 <button class="filter active" onclick="setCategory('All',this)">ALL</button>
 <button class="filter" onclick="setCategory('Digital',this)">DIGITAL</button>
 <button class="filter" onclick="setCategory('Analog',this)">ANALOG</button>
 <button class="filter" onclick="setCategory('Metal',this)">METAL</button>
 </div>
+
 <div class="products" id="products"></div>
 </section>
 
@@ -110,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-con
 <p class="muted">The Elite Vault is an independent watch resale store built around distinctive design, personal style, and a passion for timepieces.</p>
 <p class="muted">Every listing should include accurate model information, condition details, and authentic product photography.</p>
 </div>
+
 <div class="about-panel">
 <div class="eyebrow">THE ELITE STANDARD</div>
 <h2>AUTHENTICITY<br>MATTERS.</h2>
@@ -131,8 +184,12 @@ footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-con
 </footer>
 
 <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
 <aside class="drawer" id="drawer">
-<div class="drawer-head"><h2>Your Bag</h2><button class="close" onclick="toggleCart()">×</button></div>
+<div class="drawer-head">
+<h2>Your Bag</h2>
+<button class="close" onclick="toggleCart()">×</button>
+</div>
 <div id="cart-items"></div>
 <div class="total"><span>Subtotal</span><strong id="total">$0.00</strong></div>
 <p class="muted">Checkout will be activated when a secure payment provider is connected.</p>
@@ -140,15 +197,13 @@ footer{border-top:1px solid var(--line);padding:30px 8%;display:flex;justify-con
 </aside>
 
 <script>
-// Sample demonstration products. Replace with verified inventory.
-
-const watches=[
+const watches = [
 {
 id:1,
 name:"G-SHOCK DW-5600",
 category:"Digital",
 price:99,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-4A/assets/GA-2100-4A_Seq1.png.transform/main-visual-pc/image.png
+image:"",
 description:"Iconic square digital design."
 },
 {
@@ -156,7 +211,7 @@ id:2,
 name:"G-SHOCK GA-2100",
 category:"Analog",
 price:110,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A1/assets/GA-2100-1A1.png",
+image:"",
 description:"Sleek octagonal carbon design."
 },
 {
@@ -164,7 +219,7 @@ id:3,
 name:"G-SHOCK GA-100",
 category:"Analog",
 price:120,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA1/GA-100-1A1/assets/GA-100-1A1.png",
+image:"",
 description:"Bold oversized sports design."
 },
 {
@@ -172,7 +227,7 @@ id:4,
 name:"G-SHOCK GM-2100",
 category:"Metal",
 price:180,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-4A/assets/GA-2100-4A_Seq1.png.transform/main-visual-pc/image.png
+image:"",
 description:"Premium metal bezel styling."
 },
 {
@@ -190,49 +245,108 @@ category:"Metal",
 price:199,
 image:"",
 description:"Distinctive metal collection."
+},
+{
+id:7,
+name:"G-SHOCK GA-2100 RED",
+category:"Analog",
+price:50,
+image:"",
+description:"Bold red octagonal Carbon Core Guard design."
 }
 ];
 
-{id:1,name:"DW-5600 Classic",category:"Digital",price:99,image:"",description:"Classic square digital G-SHOCK design."},
-{id:2,name:"GA-2100 CasiOak",category:"Analog",price:110,image:"",description:"Slim octagonal analog-digital design."},
-{id:3,name:"GA-100 Sport",category:"Analog",price:120,image:"",description:"Bold oversized sports-inspired design."},
-{id:4,name:"GM-2100 Metal",category:"Metal",price:180,image:"",description:"Metal bezel with premium styling."},
-{id:5,name:"DW-6900 Classic",category:"Digital",price:95,image:"",description:"Iconic round digital design."},
-{id:6,name:"G-SHOCK Metal Series",category:"Metal",price:199,image:"",description:"A distinctive metal collection piece."}
-];
-let cart=[];
-let category="All";
-function money(n){return "$"+n.toFixed(2)}
-function setCategory(c,b){
-category=c;
-document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+let cart = [];
+let category = "All";
+
+function money(n) {
+return "$" + n.toFixed(2);
+}
+
+function setCategory(c,b) {
+category = c;
+document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
 b.classList.add("active");
 renderProducts();
 }
-function renderProducts(){
-let term=document.getElementById("search").value.toLowerCase();
-let list=watches.filter(w=>(category==="All"||w.category===category)&&(w.name.toLowerCase().includes(term)||w.description.toLowerCase().includes(term)));
-document.getElementById("products").innerHTML=list.map(w=>`
+
+function renderProducts() {
+let term = document.getElementById("search").value.toLowerCase();
+
+let list = watches.filter(w =>
+(category === "All" || w.category === category) &&
+(w.name.toLowerCase().includes(term) ||
+w.description.toLowerCase().includes(term))
+);
+
+document.getElementById("products").innerHTML = list.map(w => `
 <article class="card">
-<div class="product-image">${w.image?`<img src="${w.image}" alt="${w.name}">`:`<div class="placeholder">EV</div>`}</div>
+<div class="product-image">
+${w.image
+? `<img src="${w.image}" alt="${w.name}">`
+: `<div class="placeholder">EV</div>`}
+</div>
 <div class="info">
 <span class="tag">COLLECTION</span>
 <h3>${w.name}</h3>
 <p>${w.description}</p>
-<div class="row"><span class="price">${money(w.price)}</span><button class="add" onclick="add(${w.id})">ADD TO BAG +</button></div>
-</div></article>`).join("")||"<p>No watches found.</p>";
+<div class="row">
+<span class="price">${money(w.price)}</span>
+<button class="add" onclick="add(${w.id})">ADD TO BAG +</button>
+</div>
+</div>
+</article>
+`).join("") || "<p>No watches found.</p>";
 }
-function saveCart(){renderCart()}
-function add(id){let p=watches.find(x=>x.id===id),c=cart.find(x=>x.id===id);if(c)c.qty++;else cart.push({...p,qty:1});renderCart();toggleCart(true)}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart()}
-function renderCart(){
-document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0);
-document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><strong>${x.name}</strong><p class="muted">${money(x.price)} × ${x.qty}</p><button onclick="removeItem(${x.id})">REMOVE</button></div>`).join(""):'<div class="empty">Your bag is empty.</div>';
-document.getElementById("total").textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+
+function add(id) {
+let p = watches.find(x => x.id === id);
+let c = cart.find(x => x.id === id);
+
+if(c) c.qty++;
+else cart.push({...p,qty:1});
+
+renderCart();
+toggleCart(true);
 }
-function toggleCart(force){let open=force===true||!document.getElementById("drawer").classList.contains("open");document.getElementById("drawer").classList.toggle("open",open);document.getElementById("overlay").classList.toggle("show",open)}
-function checkout(){alert("Secure checkout is not connected yet.")}
-renderProducts();renderCart();
+
+function removeItem(id) {
+cart = cart.filter(x => x.id !== id);
+renderCart();
+}
+
+function renderCart() {
+document.getElementById("count").textContent =
+cart.reduce((a,x) => a+x.qty,0);
+
+document.getElementById("cart-items").innerHTML = cart.length
+? cart.map(x => `
+<div class="cart-item">
+<strong>${x.name}</strong>
+<p class="muted">${money(x.price)} × ${x.qty}</p>
+<button onclick="removeItem(${x.id})">REMOVE</button>
+</div>
+`).join("")
+: '<div class="empty">Your bag is empty.</div>';
+
+document.getElementById("total").textContent =
+money(cart.reduce((a,x) => a+x.price*x.qty,0));
+}
+
+function toggleCart(force) {
+let open = force === true ||
+!document.getElementById("drawer").classList.contains("open");
+
+document.getElementById("drawer").classList.toggle("open",open);
+document.getElementById("overlay").classList.toggle("show",open);
+}
+
+function checkout() {
+alert("Secure checkout is not connected yet.");
+}
+
+renderProducts();
+renderCart();
 </script>
 </body>
 </html>
