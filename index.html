@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>THE ELITE VAULT | G-SHOCK Collection</title>
+<title>THE ELITE VAULT | Luxury Timepieces</title>
 
 <style>
 :root {
@@ -22,8 +22,8 @@ button,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
 header{
-height:76px;padding:0 7%;display:flex;
-align-items:center;justify-content:space-between;
+height:76px;padding:0 7%;
+display:flex;align-items:center;justify-content:space-between;
 border-bottom:1px solid var(--line);
 position:sticky;top:0;background:#090909f5;z-index:5
 }
@@ -33,7 +33,8 @@ nav a:hover{color:var(--gold)}
 .cart-btn,.gold-btn{background:var(--gold);color:#111;border:0;padding:13px 19px;font-weight:bold}
 
 .hero{
-min-height:570px;padding:100px 9%;display:flex;align-items:center;
+min-height:570px;padding:100px 9%;
+display:flex;align-items:center;
 background:radial-gradient(ellipse at 78% 48%,#44351e,transparent 48%),linear-gradient(100deg,#111,#090909)
 }
 .hero-content{max-width:620px}
@@ -56,14 +57,13 @@ border:1px solid #39332a;color:white;padding:13px;margin-bottom:20px
 .filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--panel);border:1px solid #29251e;transition:transform .2s}
-.card:hover{transform:translateY(-5px)}
+.card{background:var(--panel);border:1px solid #29251e}
 .product-image{
-height:270px;background:radial-gradient(circle,#39342a,#151515 70%);
+height:250px;background:radial-gradient(circle,#39342a,#151515 70%);
 display:flex;align-items:center;justify-content:center;overflow:hidden
 }
-.product-image img{height:100%;width:100%;object-fit:contain;padding:12px}
-.placeholder{font-size:70px;color:var(--gold);font-weight:bold}
+.product-image img{height:100%;width:100%;object-fit:contain;padding:15px}
+.product-image .placeholder{font-size:70px;color:var(--gold);font-weight:bold}
 .info{padding:19px}
 .info h3{font-size:15px;margin:0 0 8px}
 .info p{color:#999;font-size:12px;line-height:1.6;min-height:35px}
@@ -98,7 +98,6 @@ transition:right .25s;overflow:auto;border-left:1px solid var(--line)
 .cart-item button{background:none;border:0;color:#e99}
 .total{display:flex;justify-content:space-between;margin:25px 0;font-size:19px}
 .checkout{width:100%;padding:16px;background:var(--gold);border:0;font-weight:bold}
-.checkout:disabled{opacity:.6;cursor:wait}
 .empty{padding:25px 0;color:#999}
 
 @media(max-width:750px){
@@ -163,6 +162,7 @@ footer{flex-direction:column}
 <p class="muted">The Elite Vault is an independent watch resale store built around distinctive design, personal style, and a passion for timepieces.</p>
 <p class="muted">Every listing should include accurate model information, condition details, and authentic product photography.</p>
 </div>
+
 <div class="about-panel">
 <div class="eyebrow">THE ELITE STANDARD</div>
 <h2>AUTHENTICITY<br>MATTERS.</h2>
@@ -193,7 +193,6 @@ footer{flex-direction:column}
 <div id="cart-items"></div>
 <div class="total"><span>Subtotal</span><strong id="total">$0.00</strong></div>
 <p class="muted">Checkout will be activated when a secure payment provider is connected.</p>
-<p class="muted">Secure payments are processed by Stripe.</p>
 <button class="checkout" onclick="checkout()">CHECKOUT</button>
 </aside>
 
@@ -204,7 +203,7 @@ id:1,
 name:"G-SHOCK DW-5600",
 category:"Digital",
 price:99,
-image:"https://gshock.casio.com/content/dam/casio/product-info/locales/tw/zh-tw/timepiece/product/watch/D/DW/DW5/DW-5600E-1VQ/assets/DW-5600E-1VQ_Seq1.png.transform/product-panel/image.png",
+image:"",
 description:"Iconic square digital design."
 },
 {
@@ -212,7 +211,7 @@ id:2,
 name:"G-SHOCK GA-2100",
 category:"Analog",
 price:110,
-image:"https://www.casio.com/content/casio/locales/in/en/products/_jcr_content/root/responsivegrid/container_559207393/content_panel_list_c/content_panel_202207261408078954/image.casiocoreimg.jpeg/1722255094884/category-page-g-shock-ga-2100-1a1.jpeg",
+image:"",
 description:"Sleek octagonal carbon design."
 },
 {
@@ -220,7 +219,7 @@ id:3,
 name:"G-SHOCK GA-100",
 category:"Analog",
 price:120,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/pt/pt/timepiece/product/watch/G/GA/GA1/GA-100-1A1/assets/GA-100-1A1_Seq1.png.transform/main-visual-sp/image.png",
+image:"",
 description:"Bold oversized sports design."
 },
 {
@@ -228,7 +227,7 @@ id:4,
 name:"G-SHOCK GM-2100",
 category:"Metal",
 price:180,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/ph/en/timepiece/product/watch/G/GM/gm2/gm-2100-1a/assets/GM-2100-1A.png",
+image:"",
 description:"Premium metal bezel styling."
 },
 {
@@ -236,7 +235,7 @@ id:5,
 name:"G-SHOCK DW-6900",
 category:"Digital",
 price:95,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/fr/fr/timepiece/product/watch/D/DW/DW6/dw-6900u-1/assets/DW-6900U-1.png",
+image:"",
 description:"Classic triple-graph digital design."
 },
 {
@@ -244,7 +243,7 @@ id:6,
 name:"G-SHOCK Metal Series",
 category:"Metal",
 price:199,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/ph/en/timepiece/product/watch/G/GM/gm2/gm-2100-1a/assets/GM-2100-1A.png",
+image:"",
 description:"Distinctive metal collection."
 },
 {
@@ -252,7 +251,7 @@ id:7,
 name:"G-SHOCK GA-2100 RED",
 category:"Analog",
 price:50,
-image:"https://www.casio.com/content/dam/casio/product-info/locales/tw/zh-tw/timepiece/product/watch/G/GA/GA2/GA-2100-4A/assets/GA-2100-4A_Seq1.png.transform/main-visual-pc/image.png",
+image:"",
 description:"Bold red octagonal Carbon Core Guard design."
 }
 ];
@@ -260,31 +259,32 @@ description:"Bold red octagonal Carbon Core Guard design."
 let cart = [];
 let category = "All";
 
-function money(n){
+function money(n) {
 return "$" + n.toFixed(2);
 }
 
-function setCategory(c,b){
+function setCategory(c,b) {
 category = c;
-document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
 b.classList.add("active");
 renderProducts();
 }
 
-function renderProducts(){
+function renderProducts() {
 let term = document.getElementById("search").value.toLowerCase();
 
 let list = watches.filter(w =>
-(category==="All" || w.category===category) &&
+(category === "All" || w.category === category) &&
 (w.name.toLowerCase().includes(term) ||
 w.description.toLowerCase().includes(term))
 );
 
-document.getElementById("products").innerHTML = list.map(w=>`
+document.getElementById("products").innerHTML = list.map(w => `
 <article class="card">
 <div class="product-image">
-<img src="${w.image}" alt="${w.name}" loading="lazy"
-onerror="this.style.display='none';this.parentElement.innerHTML='<div class=placeholder>EV</div>'">
+${w.image
+? `<img src="${w.image}" alt="${w.name}">`
+: `<div class="placeholder">EV</div>`}
 </div>
 <div class="info">
 <span class="tag">COLLECTION</span>
@@ -299,26 +299,28 @@ onerror="this.style.display='none';this.parentElement.innerHTML='<div class=plac
 `).join("") || "<p>No watches found.</p>";
 }
 
-function add(id){
-let p = watches.find(x=>x.id===id);
-let c = cart.find(x=>x.id===id);
-if(c)c.qty++;
+function add(id) {
+let p = watches.find(x => x.id === id);
+let c = cart.find(x => x.id === id);
+
+if(c) c.qty++;
 else cart.push({...p,qty:1});
+
 renderCart();
 toggleCart(true);
 }
 
-function removeItem(id){
-cart=cart.filter(x=>x.id!==id);
+function removeItem(id) {
+cart = cart.filter(x => x.id !== id);
 renderCart();
 }
 
-function renderCart(){
+function renderCart() {
 document.getElementById("count").textContent =
-cart.reduce((a,x)=>a+x.qty,0);
+cart.reduce((a,x) => a+x.qty,0);
 
 document.getElementById("cart-items").innerHTML = cart.length
-? cart.map(x=>`
+? cart.map(x => `
 <div class="cart-item">
 <strong>${x.name}</strong>
 <p class="muted">${money(x.price)} × ${x.qty}</p>
@@ -328,68 +330,19 @@ document.getElementById("cart-items").innerHTML = cart.length
 : '<div class="empty">Your bag is empty.</div>';
 
 document.getElementById("total").textContent =
-money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+money(cart.reduce((a,x) => a+x.price*x.qty,0));
 }
 
-function toggleCart(force){
-let open=force===true ||
+function toggleCart(force) {
+let open = force === true ||
 !document.getElementById("drawer").classList.contains("open");
 
 document.getElementById("drawer").classList.toggle("open",open);
 document.getElementById("overlay").classList.toggle("show",open);
 }
 
-function checkout(){
+function checkout() {
 alert("Secure checkout is not connected yet.");
-async function checkout(){
-if(!cart.length){
-alert("Your bag is empty!");
-return;
-}
-
-const button=document.querySelector(".checkout");
-button.disabled=true;
-button.textContent="REDIRECTING...";
-
-try{
-const response=await fetch("/api/create-checkout-session",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-items:cart.map(item=>({
-id:item.id,
-qty:item.qty
-}))
-})
-});
-
-const data=await response.json();
-
-if(!response.ok || !data.url){
-throw new Error(data.error || "Checkout could not be started.");
-}
-
-if(!data.url.startsWith("https://checkout.stripe.com/")){
-throw new Error("Invalid checkout destination.");
-}
-
-window.location.assign(data.url);
-
-}catch(error){
-alert(error.message || "Something went wrong. Please try again.");
-button.disabled=false;
-button.textContent="CHECKOUT";
-}
-}
-
-const params=new URLSearchParams(window.location.search);
-
-if(params.get("success")==="1"){
-alert("Payment completed! Thank you for shopping at The Elite Vault.");
-}
-
-if(params.get("cancelled")==="1"){
-alert("Checkout cancelled. Your bag is still available.");
 }
 
 renderProducts();
