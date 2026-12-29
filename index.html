@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ELITE VAULT | Premium Watches</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f7f3e9;font-family:Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29251d}
+.logo{font-size:21px;letter-spacing:3px;font-weight:bold;color:#d5b477}
+nav a{color:#eee;text-decoration:none;margin-left:25px;font-size:12px}
+button{cursor:pointer}
+.hero{padding:105px 8%;background:radial-gradient(ellipse at 80%,#47351d,#090909 65%)}
+.gold{color:#d5b477;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(45px,8vw,85px);line-height:1;margin:20px 0}
+.hero p{color:#aaa;line-height:1.8;max-width:450px}
+.btn{display:inline-block;background:#d5b477;color:#111;padding:15px 23px;text-decoration:none;font-weight:bold;margin-top:18px;border:0}
+section{padding:70px 8%}
+h2{font-size:32px}
+.sub{color:#999;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.card{background:#151515;border:1px solid #302a20}
+.watch{height:230px;background:radial-gradient(circle,#3b352b,#171717);display:flex;align-items:center;justify-content:center;font-size:65px;color:#d5b477}
+.info{padding:20px}
+.info h3{font-size:16px}
+.price{color:#d5b477;font-weight:bold}
+.add{background:transparent;color:#d5b477;border:1px solid #d5b477;padding:10px 14px}
+.add:hover{background:#d5b477;color:#111}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.about{background:#131313;text-align:center}
+footer{border-top:1px solid #302a20;padding:30px 8%;color:#888;font-size:12px;display:flex;justify-content:space-between}
+#cart{position:fixed;right:0;top:0;height:100%;width:min(370px,100%);background:#151515;padding:25px;z-index:5;display:none;overflow:auto}
+#cart button{color:#d5b477;background:none;border:1px solid #d5b477;padding:9px}
+@media(max-width:700px){nav{display:none}.products{grid-template-columns:1fr 1fr}.hero{padding:75px 7%}section{padding:50px 6%}}
+@media(max-width:420px){.products{grid-template-columns:1fr}footer{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">THE ELITE VAULT.</div>
+<nav><a href="#home">HOME</a><a href="#shop">COLLECTION</a><a href="#about">ABOUT</a></nav>
+<button class="add" onclick="toggleCart()">BAG (<span id="count">0</span>)</button>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="gold">TIMELESS. EXCLUSIVE. ELITE.</div>
+<h1>DISCOVER<br>YOUR NEXT<br>TIMEPIECE.</h1>
+<p>Explore distinctive watches selected for collectors and everyday style enthusiasts. Find your next statement piece at The Elite Vault.</p>
+<a class="btn" href="#shop">EXPLORE COLLECTION →</a>
+</div>
+
+<section id="shop">
+<div class="gold">THE COLLECTION</div>
+<h2>Featured Timepieces</h2>
+<p class="sub">Discover your next favorite watch.</p>
+<div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+<div class="gold">OUR STANDARD</div>
+<h2>MORE THAN JUST TIME.</h2>
+<p class="sub">The Elite Vault is an independent watch resale concept built around distinctive design, personal style, and a passion for timepieces.</p>
+<p class="sub">Product authenticity and condition will be verified before each watch is listed for sale.</p>
+</section>
+</main>
+
+<footer>
+<span>© 2026 THE ELITE VAULT</span>
+<span>Independent watch reseller. Not affiliated with Casio.</span>
+</footer>
+
+<div id="cart">
+<div class="row"><h2>Your Bag</h2><button onclick="toggleCart()">CLOSE</button></div>
+<div id="items"></div>
+<h3 id="total">Subtotal: $0.00</h3>
+<p class="sub">Demo cart only. Secure checkout will be connected before launch.</p>
+</div>
+
+<script>
+const watches=[
+{id:1,name:"Classic Digital Black",price:99},
+{id:2,name:"Premium Metal Edition",price:179},
+{id:3,name:"Sport Collection",price:129},
+{id:4,name:"Classic Digital Red",price:89},
+{id:5,name:"Black Metal Series",price:199},
+{id:6,name:"Performance Edition",price:149}
+];
+let cart=[];
+function money(n){return "$"+n.toFixed(2)}
+function render(){
+document.getElementById("products").innerHTML=watches.map(w=>`
+<div class="card">
+<div class="watch">◈</div>
+<div class="info">
+<h3>${w.name}</h3>
+<div class="row"><span class="price">${money(w.price)}</span>
+<button class="add" onclick="add(${w.id})">ADD +</button></div>
+</div></div>`).join("");
+document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);
+document.getElementById("items").innerHTML=cart.length?cart.map(c=>`<p>${c.name} × ${c.qty} — ${money(c.price*c.qty)} <button onclick="removeItem(${c.id})">Remove</button></p>`).join(""):"<p>Your bag is empty.</p>";
+document.getElementById("total").textContent="Subtotal: "+money(cart.reduce((a,b)=>a+b.price*b.qty,0));
+}
+function add(id){let p=watches.find(x=>x.id===id);let c=cart.find(x=>x.id===id);if(c)c.qty++;else cart.push({...p,qty:1});render()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);render()}
+function toggleCart(){let c=document.getElementById("cart");c.style.display=c.style.display==="block"?"none":"block"}
+render();
+</script>
+</body>
+</html>
