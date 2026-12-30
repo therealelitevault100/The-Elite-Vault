@@ -166,6 +166,33 @@ footer {border-top:1px solid #ffffff12;padding:27px 8%;display:flex;justify-cont
   .about-panel {padding:27px}
   footer {flex-direction:column}
 }
+
+/* ELITE VAULT / refined contemporary watch retail */
+:root{--bg:#f5f3ee;--surface:#fff;--cream:#191b18;--muted:#5d625b;--line:#d9d9d1;--gold:#384b3c;--green:#526754}
+body{background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+header{height:72px;padding:0 max(5%,calc((100% - 1320px)/2));background:#f5f3eef5;border-color:#d9d9d1;color:#191b18}
+.logo{font-size:17px;letter-spacing:-.5px;font-weight:900;white-space:nowrap}.logo span{color:#526754}
+nav{gap:30px;font-size:11px;font-weight:700;letter-spacing:.7px}nav a{color:#353a34}nav a:hover{color:#526754}
+.cart-btn{border:1px solid #191b18;color:#191b18;padding:11px 17px;font-weight:700}.cart-btn:hover{background:#191b18;color:white}
+section{padding:80px max(6%,calc((100% - 1260px)/2));scroll-margin-top:72px}
+.hero{min-height:590px;padding:80px max(7%,calc((100% - 1260px)/2));background:#20251f;color:#f5f3ee;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 0 0 43%;width:auto;height:auto;transform:none;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse,#444b3d,#292f27 58%,#20251f 82%);z-index:-2}
+.hero::after{content:"";position:absolute;inset:4% 3% 4% 48%;background:url('https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-1a2/assets/GA-2100-1A2.png.transform/main-visual-sp/image.png') center/contain no-repeat;opacity:1;z-index:-1;pointer-events:none}
+.hero-content{max-width:53%}.eyebrow{font-size:10px;letter-spacing:2.5px;color:#526754;font-weight:700}.hero .eyebrow{color:#c6d2b7}
+.hero h1{font-size:clamp(54px,6.7vw,96px);line-height:.93;letter-spacing:-.065em;margin:24px 0;font-weight:900}
+.hero p{color:#d0d3c9;line-height:1.7;font-size:15px;max-width:360px}
+.hero-actions{margin-top:30px;gap:20px}.gold-btn{background:#dce8bc;color:#20251f;padding:16px 22px;letter-spacing:.6px}.gold-btn:hover{background:white}.hero-note{color:#c8cbbf}.hero-note strong{color:white}
+.shop-section{background:#f5f3ee}.section-head h2,.contact-section h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.055em}.muted{color:#5d625b;font-size:14px}.price-note{color:#526754;font-size:11px}.search{background:transparent;border:0;border-bottom:1px solid #a4a99e;color:#191b18;padding:14px 0;max-width:420px}.search:focus{border-color:#526754}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}.card{background:transparent;border:0;border-bottom:1px solid #d9d9d1;box-shadow:none}.card:hover{transform:none;border-color:#526754;box-shadow:none}
+.product-image{height:auto;aspect-ratio:1.12;background:#eae9e3}.product-image::after{display:none}.product-image img{padding:18px;transition:transform .35s}.card:hover .product-image img{transform:scale(1.07)}
+.fallback-swatch{background:#eae9e3}.fallback-swatch strong{color:#191b18}.info{padding:18px 2px 22px}.tag{color:#526754;font-size:10px;margin-bottom:8px}.info h3{font-size:19px;letter-spacing:-.4px;margin:0 0 6px}.info p{color:#5d625b;font-size:13px;min-height:42px;margin:0}.row{margin-top:14px;padding-top:14px;border-color:#d9d9d1}.price{color:#191b18;font-size:21px}.add{background:transparent;border:1px solid #191b18;color:#191b18;padding:11px 15px}.add:hover{background:#191b18;color:white}
+.about-section{background:#eae9e3;gap:8%}.about-section h2{font-size:clamp(35px,5vw,60px);letter-spacing:-.055em}.about-panel{background:#f5f3ee;border:0;padding:40px}.about-panel h2{font-size:32px}.standard-list li{color:#464842;border-color:#d9d9d1}.standard-list li::before{color:#526754}
+.contact-section{background:#f5f3ee}.contact-email{color:#384b3c;border-color:#526754}.social-label{color:#5d625b}.social-links a{color:#191b18;border-color:#b9bab2}.social-links a:hover{color:#526754;border-color:#526754}
+footer{background:#20251f;color:#d0d3c9;border:0}.drawer{background:#f5f3ee;color:#191b18;border-color:#d9d9d1}.close{color:#191b18}.cart-item{border-color:#d9d9d1}.qty-btn{background:#eae9e3;color:#191b18}.qty-val{color:#191b18}.checkout{background:#384b3c;color:white}.empty{color:#5d625b}
+@media(max-width:800px){.hero{min-height:540px;padding:65px 6%}.hero::after{inset:5% 0 5% 46%}.hero::before{inset:0 0 0 35%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}section{padding:65px 6%}}
+@media(max-width:500px){header{padding:0 5%;height:64px}.hero{min-height:630px;padding:48px 6% 285px;align-items:flex-start}.hero::before{inset:40% 0 0}.hero::after{inset:43% 8% 0}.hero-content{max-width:100%}.hero h1{font-size:clamp(52px,13vw,70px);letter-spacing:-.06em}.hero p{font-size:14px}.hero-actions{gap:15px;margin-top:22px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.product-image{height:auto}.product-image img{padding:6px}.info h3{font-size:15px}.info p{font-size:11px;min-height:50px}.info{padding:12px 0}.row{gap:4px;flex-wrap:wrap}.price{font-size:17px}.add{font-size:9px;padding:8px}.about-panel{padding:25px}section{padding:55px 5%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
